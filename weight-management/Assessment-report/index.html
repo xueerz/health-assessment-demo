@@ -288,7 +288,7 @@ body { display:flex; justify-content:center; min-height:100vh; }
 'use strict';
 /* 公开演示仅使用虚构样例，不含真实患者数据。 */
 try {
-  if (!sessionStorage.getItem('zz:referralAssessResult')) sessionStorage.setItem('zz:referralAssessResult', JSON.stringify({at:Date.now(),height:165,weight:78,bmi:28.7,sex:'女',age:32,meta:[],ind:[],cause:[],goal:[],risk:null,disp:'normal',assessmentCode:'WLDEMO20261214'}));
+  if (!sessionStorage.getItem('zz:referralAssessResult')) sessionStorage.setItem('zz:referralAssessResult', JSON.stringify({at:Date.now(),height:165,weight:78,bmi:28.7,sex:'女',age:32,meta:[],ind:[],cause:[],goal:[],risk:null,disp:'normal',assessmentCode:'A6F289'}));
 } catch(e) {}
 
 /* ===== 工具 ===== */
@@ -660,9 +660,9 @@ function render(id){
       mods:[{t:'整体建议',html:'<p>本次评估基于你刚刚填写的问卷，仅作初步参考，不能替代医生诊断或处方。请将既往疾病、正在使用的药物及其他健康情况告知医生，由医生进一步评估。</p>'},
       {t:'生活方式建议',html:'<p>保持规律三餐和均衡饮食，结合身体情况逐步增加日常活动，避免过度节食或突然进行高强度运动。</p>'}]};
   }
-  if (IS_REFERRAL && !result.assessmentCode) {
-    var bytes = new Uint8Array(6); crypto.getRandomValues(bytes);
-    result.assessmentCode = 'WL' + Array.from(bytes, function(b){ return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  if (IS_REFERRAL && !/^[A-Z0-9]{6}$/.test(result.assessmentCode || '')) {
+    var bytes = new Uint8Array(3); crypto.getRandomValues(bytes);
+    result.assessmentCode = Array.from(bytes, function(b){ return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
     try { sessionStorage.setItem('zz:referralAssessResult', JSON.stringify(result)); } catch (e) {}
   }
   var html = heroHtml(p);

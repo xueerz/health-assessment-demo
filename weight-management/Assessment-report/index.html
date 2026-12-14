@@ -719,7 +719,7 @@ function render(id){
     }));
     bar.appendChild(nurseColumn);
     document.querySelector('#qrSheet .sheet__title').textContent = '咨询护士';
-    document.querySelector('#qrSheet .qr-s').textContent = '评估码将自动复制。进入聊天后，粘贴发给护士。';
+    document.querySelector('#qrSheet .qr-s').textContent = '评估码已复制，请添加企微护士后，将评估码发送给护士。';
     var qrImage = document.querySelector('#qrSheet .qr');
     if (!qrImage.closest('button')) {
       var qrButton = document.createElement('button'); qrButton.type = 'button'; qrButton.className = 'nurse-qr-link';

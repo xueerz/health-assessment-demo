@@ -277,6 +277,12 @@ body { display:flex; justify-content:center; min-height:100vh; }
     <div class="sheet__body"><p>长按下方报告图片，选择“存储到照片”或“保存图片”。</p><img id="reportSavePreview" class="report-save-preview" alt="你的减重评估报告"></div>
   </div>
 </div>
+<div class="sheet" id="qrRecognizeMenu" hidden style="z-index:400">
+ <div class="sheet__mask" data-recognize-close></div>
+ <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="二维码操作" style="padding:8px 15px calc(15px + env(safe-area-inset-bottom));text-align:center">
+ <button class="btn btn--ghost" id="recognizeQr" style="border:0;height:54px">识别二维码</button>
+ <button class="btn btn--ghost" data-recognize-close style="border:0;border-top:1px solid #eee;height:48px;color:#888">取消</button>
+ </div></div>
 <script src="../../shared.js"></script>
 <script>
 'use strict';
@@ -289,7 +295,7 @@ try {
 var PROFILE_BASE = '../../patient-ai-summary/?from=assess#/';
 var DISC = ZZ.CFG.DISC_REPORT;
 /* 本地企业微信聊天演示入口。 */
-var NURSE_CONTACT_URL = 'nurse-chat-demo.html';
+var NURSE_CONTACT_URL = 'nurse-add-demo.html';
 var IS_REFERRAL = true;
 var IS_GUEST = true; /* 亲友分享链路：?guest=1 临时档案态 */
 var PLAN_URL = '../First%20treatment%20package/index.html'; /* 独立的首诊套餐入口 */
@@ -725,10 +731,17 @@ function render(id){
       var qrButton = document.createElement('button'); qrButton.type = 'button'; qrButton.className = 'nurse-qr-link';
       qrButton.setAttribute('aria-label', '打开企业微信联系护士');
       qrImage.parentNode.insertBefore(qrButton, qrImage); qrButton.appendChild(qrImage);
-      qrButton.onclick = function(){
-        if (NURSE_CONTACT_URL) location.href = NURSE_CONTACT_URL;
-        else toast('尚未配置护士的企业微信联系链接');
-      };
+      qrButton.setAttribute('aria-label', '长按识别护士二维码');
+      qrButton.style.touchAction = 'none'; qrImage.style.webkitTouchCallout = 'none';
+      qrImage.style.userSelect = 'none'; qrImage.draggable = false;
+      var pressTimer;
+      function cancelPress(){ clearTimeout(pressTimer); }
+      function showQrMenu(){ cancelPress(); document.getElementById('qrRecognizeMenu').hidden = false; }
+      qrButton.addEventListener('pointerdown', function(e){ if(e.button !== 0) return; pressTimer = setTimeout(showQrMenu, 550); });
+      ['pointerup','pointercancel','pointerleave'].forEach(function(name){ qrButton.addEventListener(name,cancelPress); });
+      qrButton.addEventListener('contextmenu',function(e){ e.preventDefault(); showQrMenu(); });
+      qrButton.onclick = function(e){ e.preventDefault(); };
+      qrButton.addEventListener('keydown',function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showQrMenu(); } });
     }
   } else if (p.tier === 'normal') {
     bar.appendChild(mkBtn('邀请亲友评估', true, shareAssess, true));
@@ -807,6 +820,9 @@ document.querySelectorAll('[data-login-close]').forEach(function(btn){ btn.oncli
 document.querySelectorAll('[data-image-close]').forEach(function(btn){ btn.onclick = function(){ document.getElementById('reportImageSheet').hidden = true; }; });
 document.addEventListener('keydown',function(e){ if(e.key === 'Escape'){ document.getElementById('reportLoginDlg').hidden = true; document.getElementById('reportImageSheet').hidden = true; } });
 
+document.getElementById('recognizeQr').onclick = function(){ location.href = NURSE_CONTACT_URL; };
+document.querySelectorAll('[data-recognize-close]').forEach(function(b){b.onclick=function(){document.getElementById('qrRecognizeMenu').hidden=true;};});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('qrRecognizeMenu').hidden=true;});
 /* ===== 顶栏 ⋯ 菜单 ===== */
 var menu = document.getElementById('dispMenu');
 var sw = document.getElementById('dispSw');

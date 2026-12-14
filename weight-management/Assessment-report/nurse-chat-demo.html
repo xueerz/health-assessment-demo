@@ -5,14 +5,10 @@
 </style></head><body><div class="phone">
 <header class="header"><button class="back" id="back" aria-label="返回评估报告">‹</button><div class="identity"><strong>专属健康护士</strong><small>企业微信 · 体重管理服务</small></div><span class="badge">演示页面</span></header>
 <main class="chat" id="chat" aria-live="polite"><div class="time">护士咨询</div><div class="message"><div class="avatar" aria-hidden="true">✚</div><div class="bubble">你好，我是你的健康护士。请把评估码发给我，方便我们沟通你的体重管理评估。</div></div></main>
-<div class="code-tip" id="codeTip" hidden><button id="fill" type="button">填入对话</button>本次评估码<br><strong id="code"></strong></div>
 <form class="composer" id="composer"><textarea id="draft" rows="2" aria-label="聊天消息" placeholder="粘贴评估码或输入消息"></textarea><button class="send" id="send" type="submit" disabled>发送</button></form><div class="demo-note">仅模拟聊天交互，消息不会发送给真实护士</div>
 </div><script>
 'use strict';
 var draft=document.getElementById('draft'),chat=document.getElementById('chat'),send=document.getElementById('send');
-var code='';try{var result=JSON.parse(sessionStorage.getItem('zz:referralAssessResult'));code=result&&result.assessmentCode||'';}catch(e){}
-if(code){document.getElementById('codeTip').hidden=false;document.getElementById('code').textContent=code;}
-document.getElementById('fill').onclick=function(){draft.value='我的评估码：'+code;send.disabled=false;draft.focus();};
 draft.oninput=function(){send.disabled=!draft.value.trim();};
 function message(text,self){var row=document.createElement('div');row.className='message'+(self?' message--self':'');var avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=self?'我':'✚';var bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(avatar,bubble);chat.appendChild(row);chat.scrollTop=chat.scrollHeight;}
 document.getElementById('composer').onsubmit=function(e){e.preventDefault();var text=draft.value.trim();if(!text)return;message(text,true);draft.value='';send.disabled=true;setTimeout(function(){message('【模拟回复】已收到你的消息。实际服务中，护士会结合评估信息与你进一步沟通。',false);},600);};

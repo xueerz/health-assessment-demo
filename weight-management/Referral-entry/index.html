@@ -274,12 +274,63 @@ body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[d
 body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start{background:#009BBF}
 body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start:active{background:#007C99}
 body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start:focus-visible{outline-color:#009BBF}
-</style></head><body><main class="phone"><div class="header"><a class="exit-link" href="../../online-service.html" aria-label="退出老带新，返回首页">‹ 退出</a><div class="cover-switch" role="group" aria-label="切换封面图片"><button type="button" data-cover="original" aria-pressed="true">原版</button><button type="button" data-cover="bear3d" aria-pressed="false">3D小熊</button><button type="button" data-cover="resting" aria-pressed="false">躺下小人</button><button type="button" data-cover="yoga3d" aria-pressed="false">3D瑜伽女生</button><button type="button" data-cover="food" aria-pressed="false">健康食光</button><button type="button" data-cover="food2" aria-pressed="false">健康食光2</button><button type="button" data-cover="sunlight" aria-pressed="false">晨光舒展</button><button type="button" data-cover="fresh" aria-pressed="false">鲜活日常</button></div></div><section class="content"><h1><span class="cover-heading">体重健康评估<img class="cover-heading__bear" src="distinct-bear-doctor.png" alt="卓正熊医生" width="21" height="31"></span></h1><p class="cover-support"><span>花 3 分钟了解自己的身体状况</span><span>找到适合自己的健康管理方式</span></p><img class="cover-image" fetchpriority="high" decoding="async" src="cover-weight-illustration-v2-clean.webp?v=20261216" alt="减重主题无文字插画"></section><footer class="footer"><button class="start cover-start" id="start"><span>开始</span><span class="start-arrow" aria-hidden="true">→</span></button><p class="status" id="status"></p></footer></main>
+
+/* 开始按钮：位置固定，轻微变亮。 */
+body[data-style][data-cover] .cover-start{animation:none}
+body[data-style][data-cover] .cover-start .start-arrow{animation:none}
+body[data-style][data-cover] .cover-start:active{animation:none;transform:scale(.98);box-shadow:none}
+@media(prefers-reduced-motion:reduce){body[data-style][data-cover] .cover-start,body[data-style][data-cover] .cover-start .start-arrow{animation:none}body[data-style][data-cover] .cover-start:active{transform:none}}
+
+/* 当前演示仅展示健康食光2，保留其他封面配置供后续恢复。 */
+.cover-switch{display:none}
+
+/* 参考图的装饰叠层：渐变、弧线、光芒与说明标签。 */
+body[data-style][data-cover="food2"] .phone::before{background:linear-gradient(180deg,rgba(237,247,250,.92),rgba(237,247,250,.78) 25%,rgba(237,247,250,.35) 42%,transparent 57%,transparent 78%,rgba(242,248,250,.4))}
+body[data-style][data-cover="food2"] .content{padding:12px 22px 0;text-align:center;overflow:visible}
+body[data-style][data-cover="food2"] .content h1{position:relative;text-align:center;font-size:26px;line-height:35px;margin:0 auto 18px;padding:0 0 15px;max-width:310px}
+body[data-style][data-cover="food2"] .cover-heading{justify-content:center;align-items:flex-end;gap:8px}
+.cover-heading__text{display:block}
+body[data-style][data-cover="food2"] .cover-heading__bear{margin-bottom:2px}
+body[data-style][data-cover="food2"] .content h1::before{content:"";position:absolute;right:14px;top:2px;width:25px;height:25px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23F4D46A' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m5 13 2-8m8 13L26 5m-6 22 8-3'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+body[data-style][data-cover="food2"] .content h1::after{content:"";display:block;position:absolute;bottom:0;left:0;width:100%;height:13px;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 13' preserveAspectRatio='none'%3E%3Cpath d='M3 10C70-9 136 21 307 3' fill='none' stroke='%23B5CF91' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");pointer-events:none}
+body[data-style][data-cover="food2"] .content .cover-support{text-align:center;max-width:310px;margin:0 auto;font-size:13px;line-height:21px;text-wrap:pretty}
+.cover-benefits{display:flex;justify-content:center;gap:7px;list-style:none;margin:17px 0 0;padding:0}
+.cover-benefits li{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0;padding:10px 4px;border:1px solid rgba(255,255,255,.8);border-radius:24px;background:rgba(255,255,255,.78);font-size:11px;line-height:16px;color:#477A85;white-space:nowrap}
+.cover-benefits svg{width:19px;height:19px;flex:none;color:#399984}
+body[data-style][data-cover="food2"] .footer{padding:16px 24px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(242,248,250,.68),transparent)}
+body[data-style][data-cover="food2"] .cover-start{height:48px;border:2px solid rgba(255,255,255,.95);border-radius:26px;background:#009BBF;font-size:15px;font-weight:500;color:#fff}
+body[data-style][data-cover="food2"] .cover-start:active{background:#007C99}
+body[data-style][data-cover="food2"] .cover-start:focus-visible{outline-color:#009BBF}
+.cover-reassurance{display:flex;justify-content:center;align-items:center;gap:6px;margin:13px 0 0;font-size:11px;line-height:18px;color:#596C76}
+.cover-reassurance svg{width:17px;height:17px;flex:none}
+@media(max-height:650px){body[data-style][data-cover="food2"] .content{padding-top:0}body[data-style][data-cover="food2"] .content h1{font-size:23px;line-height:30px;margin-bottom:12px}.cover-benefits{margin-top:12px}.cover-benefits li{padding-top:7px;padding-bottom:7px}}
+
+/* 使用参考图手写标题的原字形，其余文字沿用参考图的无衬线层级。 */
+body[data-style][data-cover="food2"] .content h1{max-width:260px;padding-bottom:12px;margin-bottom:12px}
+.cover-reference-title{display:block;width:100%;height:auto;margin:0 auto;object-fit:contain}
+body[data-style][data-cover="food2"] .content .cover-support{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;max-width:100%;color:#405667;line-height:18px;font-size:11px;font-weight:400}
+.cover-support strong{display:block;font-family:inherit;font-size:13px;font-weight:500;line-height:19px;margin-bottom:4px}
+.cover-support>span{font-family:inherit;font-size:11px;font-weight:400;line-height:18px}
+body[data-style][data-cover="food2"] .cover-start:active{animation:none;transform:none;filter:brightness(.95)}
+
+/* 开始填写按钮宽度缩短20%，保持居中。 */
+body[data-style][data-cover="food2"] .cover-start{width:80%;margin-left:auto;margin-right:auto}
+
+/* 按钮即时响应悬停，移开恢复；不再循环变亮。 */
+body[data-style][data-cover="food2"] .cover-start{animation:none;filter:brightness(1);transition:none}
+body[data-style][data-cover="food2"] .cover-start:hover{filter:brightness(1.16)}
+body[data-style][data-cover="food2"] .cover-start:active{filter:brightness(1.16);transform:none}
+/* 三枚说明标签收紧尺寸。 */
+body[data-cover="food2"] .cover-benefits{gap:6px;margin-top:13px}
+body[data-cover="food2"] .cover-benefits li{flex:0 1 auto;gap:4px;padding:6px 9px;font-size:10px;line-height:14px;border-radius:18px}
+body[data-cover="food2"] .cover-benefits svg{width:15px;height:15px}
+</style></head><body><main class="phone"><div class="header"><a class="exit-link" href="../../online-service.html" aria-label="退出老带新，返回首页">‹ 退出</a><div class="cover-switch" role="group" aria-label="切换封面图片"><button type="button" data-cover="original" aria-pressed="true">原版</button><button type="button" data-cover="bear3d" aria-pressed="false">3D小熊</button><button type="button" data-cover="resting" aria-pressed="false">躺下小人</button><button type="button" data-cover="yoga3d" aria-pressed="false">3D瑜伽女生</button><button type="button" data-cover="food" aria-pressed="false">健康食光</button><button type="button" data-cover="food2" aria-pressed="false">健康食光2</button><button type="button" data-cover="sunlight" aria-pressed="false">晨光舒展</button><button type="button" data-cover="fresh" aria-pressed="false">鲜活日常</button></div></div><section class="content"><h1><img class="cover-reference-title" src="cover-handwritten-title.png" alt="你的健康，值得被认真对待" width="647" height="223"></h1><p class="cover-support"><strong>1分钟 · 快速填写健康评估问卷</strong><span>获取专属评估报告，了解更全面的健康状态</span></p><ul class="cover-benefits" aria-label="健康评估特点"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>科学评估</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6v6c0 5 8.5 9 8.5 9s8.5-4 8.5-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>专业可靠</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8Z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg><span>专属报告</span></li></ul><img class="cover-image" fetchpriority="high" decoding="async" src="cover-generated-clean.webp" alt="健康食光2插画"></section><footer class="footer"><button class="start cover-start" id="start"><span>开始填写</span><span class="start-arrow" aria-hidden="true">→</span></button><p class="cover-reassurance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6v6c0 5 8.5 9 8.5 9s8.5-4 8.5-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>您的健康，我们用心守护</span></p><p class="status" id="status"></p></footer></main>
 <script>
 'use strict';
 var privacyAccepted=false,loginAccepted=false;
 document.body.dataset.style='premium';
-var coverVariants={original:{src:'cover-weight-illustration-v2-clean.webp',alt:'减重主题无文字插画'},bear3d:{src:'cover-bear-3d-clean.webp',alt:'3D小熊称体重插画'},resting:{src:'cover-resting-person-clean.webp',alt:'听诊器与躺下小人医疗插画'},yoga3d:{src:'cover-yoga-3d.webp',alt:'3D瑜伽女生插画'},food:{src:'cover-sports-meal-bag.webp?v=20261218',alt:'运动餐包场景插画'},food2:{src:'cover-healthy-food-2.webp',alt:'健康食光2插画'},sunlight:{src:'cover-sunlight-small-cup.webp',alt:'晨光中瑜伽女生与健康生活插画'},fresh:{src:'cover-fresh-no-lemon.webp?v=20261218',alt:'去杯中柠檬封面'}};
+document.body.dataset.cover='food2';
+var coverVariants={original:{src:'cover-weight-illustration-v2-clean.webp',alt:'减重主题无文字插画'},bear3d:{src:'cover-bear-3d-clean.webp',alt:'3D小熊称体重插画'},resting:{src:'cover-resting-person-clean.webp',alt:'听诊器与躺下小人医疗插画'},yoga3d:{src:'cover-yoga-3d.webp',alt:'3D瑜伽女生插画'},food:{src:'cover-sports-meal-bag.webp?v=20261218',alt:'运动餐包场景插画'},food2:{src:'cover-generated-clean.webp',alt:'健康食光2插画'},sunlight:{src:'cover-sunlight-small-cup.webp',alt:'晨光中瑜伽女生与健康生活插画'},fresh:{src:'cover-fresh-no-lemon.webp?v=20261218',alt:'去杯中柠檬封面'}};
 var coverCache={},coverRequest=0;
 function loadCover(key,priority){
   if(coverCache[key])return coverCache[key];
@@ -305,11 +356,10 @@ function selectCover(key){
     var picture=document.querySelector('.cover-image');picture.src=coverVariants[key].src;picture.alt=coverVariants[key].alt;
     document.querySelectorAll('[data-cover]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.cover===key));});
     try{sessionStorage.setItem('zz:referralCoverImage',key);}catch(e){}
-    if(window.requestIdleCallback)window.requestIdleCallback(function(){preloadNearby(key);},{timeout:1500});
-    else setTimeout(function(){preloadNearby(key);},200);
+    /* 仅展示健康食光2时，不预加载已隐藏的封面。 */
   }).catch(function(){});
 }
 document.querySelectorAll('[data-cover]').forEach(function(button){button.onclick=function(){selectCover(button.dataset.cover);};});
-var savedCover='original';try{savedCover=sessionStorage.getItem('zz:referralCoverImage')||'original';}catch(e){}selectCover(savedCover);
+selectCover('food2');
 document.getElementById('start').onclick=function(){location.href='report-login.html?next=quiz';};
 </script></body></html>

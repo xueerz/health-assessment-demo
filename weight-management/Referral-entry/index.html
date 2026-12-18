@@ -272,13 +272,41 @@ body[data-style][data-cover] .content h1::after{content:"";display:block;height:
 
 /* 健康食光2：不显示标题下方分隔线。 */
 body[data-style][data-cover="food2"] .content h1::after{display:none}
-</style></head><body><main class="phone"><div class="header"><a class="exit-link" href="../../online-service.html" aria-label="退出老带新，返回首页">‹ 退出</a><div class="cover-switch" role="group" aria-label="切换封面图片"><button type="button" data-cover="original" aria-pressed="true">原版</button><button type="button" data-cover="bear3d" aria-pressed="false">3D小熊</button><button type="button" data-cover="resting" aria-pressed="false">躺下小人</button><button type="button" data-cover="yoga3d" aria-pressed="false">3D瑜伽女生</button><button type="button" data-cover="food" aria-pressed="false">健康食光</button><button type="button" data-cover="food2" aria-pressed="false">健康食光2</button><button type="button" data-cover="sunlight" aria-pressed="false">晨光舒展</button><button type="button" data-cover="fresh" aria-pressed="false">鲜活日常</button></div></div><section class="content"><h1><span class="cover-heading">体重健康评估<img class="cover-heading__bear" src="distinct-bear-doctor.png" alt="卓正熊医生" width="21" height="31"></span></h1><p class="cover-support"><span>花 3 分钟了解自己的身体状况</span><span>找到适合自己的健康管理方式</span></p><img class="cover-image" src="cover-weight-illustration-v2-clean.png?v=20261216" alt="减重主题无文字插画"></section><footer class="footer"><button class="start cover-start" id="start"><span>开始</span><span class="start-arrow" aria-hidden="true">→</span></button><p class="status" id="status"></p></footer></main>
+</style></head><body><main class="phone"><div class="header"><a class="exit-link" href="../../online-service.html" aria-label="退出老带新，返回首页">‹ 退出</a><div class="cover-switch" role="group" aria-label="切换封面图片"><button type="button" data-cover="original" aria-pressed="true">原版</button><button type="button" data-cover="bear3d" aria-pressed="false">3D小熊</button><button type="button" data-cover="resting" aria-pressed="false">躺下小人</button><button type="button" data-cover="yoga3d" aria-pressed="false">3D瑜伽女生</button><button type="button" data-cover="food" aria-pressed="false">健康食光</button><button type="button" data-cover="food2" aria-pressed="false">健康食光2</button><button type="button" data-cover="sunlight" aria-pressed="false">晨光舒展</button><button type="button" data-cover="fresh" aria-pressed="false">鲜活日常</button></div></div><section class="content"><h1><span class="cover-heading">体重健康评估<img class="cover-heading__bear" src="distinct-bear-doctor.png" alt="卓正熊医生" width="21" height="31"></span></h1><p class="cover-support"><span>花 3 分钟了解自己的身体状况</span><span>找到适合自己的健康管理方式</span></p><img class="cover-image" fetchpriority="high" decoding="async" src="cover-weight-illustration-v2-clean.webp?v=20261216" alt="减重主题无文字插画"></section><footer class="footer"><button class="start cover-start" id="start"><span>开始</span><span class="start-arrow" aria-hidden="true">→</span></button><p class="status" id="status"></p></footer></main>
 <script>
 'use strict';
 var privacyAccepted=false,loginAccepted=false;
 document.body.dataset.style='premium';
-var coverVariants={original:{src:'cover-weight-illustration-v2-clean.png',alt:'减重主题无文字插画'},bear3d:{src:'cover-bear-3d-clean.png',alt:'3D小熊称体重插画'},resting:{src:'cover-resting-person-clean.png',alt:'听诊器与躺下小人医疗插画'},yoga3d:{src:'cover-yoga-3d.png',alt:'3D瑜伽女生插画'},food:{src:'cover-sports-meal-bag.png?v=20261218',alt:'运动餐包场景插画'},food2:{src:'cover-healthy-food-2.png',alt:'健康食光2插画'},sunlight:{src:'cover-sunlight-small-cup.png',alt:'晨光中瑜伽女生与健康生活插画'},fresh:{src:'cover-fresh-no-lemon.png?v=20261218',alt:'去杯中柠檬封面'}};
-function selectCover(key){if(!coverVariants[key])key='original';document.body.dataset.cover=key;var image=document.querySelector('.cover-image');image.src=coverVariants[key].src;image.alt=coverVariants[key].alt;document.querySelectorAll('[data-cover]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.cover===key));});try{sessionStorage.setItem('zz:referralCoverImage',key);}catch(e){}}
+var coverVariants={original:{src:'cover-weight-illustration-v2-clean.webp',alt:'减重主题无文字插画'},bear3d:{src:'cover-bear-3d-clean.webp',alt:'3D小熊称体重插画'},resting:{src:'cover-resting-person-clean.webp',alt:'听诊器与躺下小人医疗插画'},yoga3d:{src:'cover-yoga-3d.webp',alt:'3D瑜伽女生插画'},food:{src:'cover-sports-meal-bag.webp?v=20261218',alt:'运动餐包场景插画'},food2:{src:'cover-healthy-food-2.webp',alt:'健康食光2插画'},sunlight:{src:'cover-sunlight-small-cup.webp',alt:'晨光中瑜伽女生与健康生活插画'},fresh:{src:'cover-fresh-no-lemon.webp?v=20261218',alt:'去杯中柠檬封面'}};
+var coverCache={},coverRequest=0;
+function loadCover(key,priority){
+  if(coverCache[key])return coverCache[key];
+  coverCache[key]=new Promise(function(resolve,reject){
+    var picture=new Image();picture.decoding='async';picture.fetchPriority=priority||'low';
+    picture.onload=function(){var ready=picture.decode?picture.decode().catch(function(){}):Promise.resolve();ready.then(function(){resolve(picture);});};
+    picture.onerror=function(){delete coverCache[key];reject(new Error('Cover unavailable'));};
+    picture.src=coverVariants[key].src;
+  });
+  return coverCache[key];
+}
+function preloadNearby(key){
+  var keys=Object.keys(coverVariants),at=keys.indexOf(key);
+  var next=[keys[(at+1)%keys.length],keys[(at-1+keys.length)%keys.length]];
+  return next.reduce(function(chain,item){return chain.then(function(){return loadCover(item,'low').catch(function(){});});},Promise.resolve());
+}
+function selectCover(key){
+  if(!coverVariants[key])key='original';
+  var request=++coverRequest;
+  return loadCover(key,'high').then(function(){
+    if(request!==coverRequest)return;
+    document.body.dataset.cover=key;
+    var picture=document.querySelector('.cover-image');picture.src=coverVariants[key].src;picture.alt=coverVariants[key].alt;
+    document.querySelectorAll('[data-cover]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.cover===key));});
+    try{sessionStorage.setItem('zz:referralCoverImage',key);}catch(e){}
+    if(window.requestIdleCallback)window.requestIdleCallback(function(){preloadNearby(key);},{timeout:1500});
+    else setTimeout(function(){preloadNearby(key);},200);
+  }).catch(function(){});
+}
 document.querySelectorAll('[data-cover]').forEach(function(button){button.onclick=function(){selectCover(button.dataset.cover);};});
 var savedCover='original';try{savedCover=sessionStorage.getItem('zz:referralCoverImage')||'original';}catch(e){}selectCover(savedCover);
 document.getElementById('start').onclick=function(){location.href='report-login.html?next=quiz';};

@@ -263,15 +263,17 @@ body[data-style][data-cover] .cover-start:focus-visible{outline-color:#477A85}
 /* 健康食光2：文字整体右移 9px，右侧保留 16px 留白。 */
 body[data-style][data-cover="food2"] .content{padding-right:16px}
 
-/* 保留标题下方细分隔线。 */
-body[data-style][data-cover] .content h1::after{content:"";display:block;height:1px;background:currentColor;opacity:.25;margin:14px 0 0}
 
 /* 标题旁使用品牌手册中的熊医生，高度与标题行高一致。 */
 .cover-heading{display:inline-flex;align-items:center;gap:8px;vertical-align:top}
 .cover-heading__bear{display:block;height:31px;width:auto;object-fit:contain;flex:none}
 
-/* 健康食光2：不显示标题下方分隔线。 */
-body[data-style][data-cover="food2"] .content h1::after{display:none}
+
+/* 四款封面恢复原先标题蓝与卓正品牌蓝按钮。 */
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .content h1{color:#007F9E}
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start{background:#009BBF}
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start:active{background:#007C99}
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start:focus-visible{outline-color:#009BBF}
 </style></head><body><main class="phone"><div class="header"><a class="exit-link" href="../../online-service.html" aria-label="退出老带新，返回首页">‹ 退出</a><div class="cover-switch" role="group" aria-label="切换封面图片"><button type="button" data-cover="original" aria-pressed="true">原版</button><button type="button" data-cover="bear3d" aria-pressed="false">3D小熊</button><button type="button" data-cover="resting" aria-pressed="false">躺下小人</button><button type="button" data-cover="yoga3d" aria-pressed="false">3D瑜伽女生</button><button type="button" data-cover="food" aria-pressed="false">健康食光</button><button type="button" data-cover="food2" aria-pressed="false">健康食光2</button><button type="button" data-cover="sunlight" aria-pressed="false">晨光舒展</button><button type="button" data-cover="fresh" aria-pressed="false">鲜活日常</button></div></div><section class="content"><h1><span class="cover-heading">体重健康评估<img class="cover-heading__bear" src="distinct-bear-doctor.png" alt="卓正熊医生" width="21" height="31"></span></h1><p class="cover-support"><span>花 3 分钟了解自己的身体状况</span><span>找到适合自己的健康管理方式</span></p><img class="cover-image" fetchpriority="high" decoding="async" src="cover-weight-illustration-v2-clean.webp?v=20261216" alt="减重主题无文字插画"></section><footer class="footer"><button class="start cover-start" id="start"><span>开始</span><span class="start-arrow" aria-hidden="true">→</span></button><p class="status" id="status"></p></footer></main>
 <script>
 'use strict';
